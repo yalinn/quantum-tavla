@@ -263,12 +263,12 @@ export default function GamePage() {
     }
   }, [gameState?.dice]);
 
-  // Clear move trail when a new rolling phase starts
+  // Clear move trail when the dice are actually thrown (not just when rolling phase starts)
   useEffect(() => {
-    if (gameState?.phase === "rolling") {
+    if (isRolling) {
       setMoveTrail([]);
     }
-  }, [gameState?.phase]);
+  }, [isRolling]);
 
   // Countdown timer — ticks while waiting to roll
   const countdownTotal = manualDice ? 2000 : Math.max(800, Math.round(5000 / speed));
